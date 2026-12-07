@@ -1,0 +1,85 @@
+name: LangSwitch
+
+options:
+  bundleIdPrefix: com.oleg.langswitch
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  LangSwitch:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: LangSwitch/LangSwitch
+        type: syncedFolder
+    settings:
+      base:
+        PRODUCT_NAME: LangSwitch
+        PRODUCT_BUNDLE_IDENTIFIER: com.oleg.langswitch
+        INFOPLIST_FILE: LangSwitch/LangSwitch/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LangSwitch/LangSwitch/LangSwitch.entitlements
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        COMBINE_HIDPI_IMAGES: YES
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+  LangSwitchTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: LangSwitch/LangSwitchTests
+        type: syncedFolder
+    dependencies:
+      - target: LangSwitch
+    settings:
+      base:
+        PRODUCT_NAME: LangSwitchTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.oleg.langswitch.tests
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/LangSwitch.app/Contents/MacOS/LangSwitch"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+schemes:
+  LangSwitch:
+    build:
+      targets:
+        LangSwitch: all
+        LangSwitchTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LangSwitchTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+  LangSwitchTests:
+    build:
+      targets:
+        LangSwitch: all
+        LangSwitchTests: [test]
+    test:
+      config: Debug
+      targets:
+        - LangSwitchTests
